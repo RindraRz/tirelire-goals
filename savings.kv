@@ -1,0 +1,678 @@
+
+#:import dp kivy.metrics.dp
+#:import rgba kivy.utils.get_color_from_hex
+
+<PrimaryButton@Button>:
+    size_hint_y: None
+    height: dp(52)
+    background_normal: ""
+    background_down: ""
+    background_color: rgba("#5B6EF5")
+    color: 1, 1, 1, 1
+    font_size: "16sp"
+    bold: True
+    canvas.before:
+        Color:
+            rgba: self.background_color
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(18)]
+
+<SoftButton@Button>:
+    size_hint_y: None
+    height: dp(48)
+    background_normal: ""
+    background_down: ""
+    background_color: rgba("#EEF1FF")
+    color: rgba("#3F4FD8")
+    font_size: "15sp"
+    bold: True
+    canvas.before:
+        Color:
+            rgba: self.background_color
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(16)]
+
+<ModernInput@TextInput>:
+    size_hint_y: None
+    height: dp(54)
+    multiline: False
+    padding: dp(16), dp(16)
+    background_normal: ""
+    background_active: ""
+    background_color: rgba("#F4F6FB")
+    foreground_color: rgba("#182038")
+    hint_text_color: rgba("#8C94AA")
+    cursor_color: rgba("#5B6EF5")
+    font_size: "16sp"
+    canvas.before:
+        Color:
+            rgba: rgba("#F4F6FB")
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(16)]
+
+<GoalCard>:
+    orientation: "vertical"
+    size_hint_y: None
+    height: dp(210)
+    padding: dp(18)
+    spacing: dp(12)
+    canvas.before:
+        Color:
+            rgba: 1,1,1,1
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(24)]
+        Color:
+            rgba: root.color[0], root.color[1], root.color[2], .12
+        RoundedRectangle:
+            pos: self.x + dp(8), self.y + dp(8)
+            size: self.width - dp(16), self.height - dp(16)
+            radius: [dp(20)]
+    BoxLayout:
+        size_hint_y: None
+        height: dp(60)
+        spacing: dp(12)
+        Label:
+            text: root.icon
+            size_hint_x: None
+            width: dp(58)
+            font_size: "34sp"
+        BoxLayout:
+            orientation: "vertical"
+            Label:
+                text: root.name
+                color: rgba("#182038")
+                bold: True
+                font_size: "18sp"
+                text_size: self.size
+                halign: "left"
+                valign: "middle"
+            Label:
+                text: root.remaining_text
+                color: rgba("#737C95")
+                font_size: "13sp"
+                text_size: self.size
+                halign: "left"
+                valign: "middle"
+    BoxLayout:
+        size_hint_y: None
+        height: dp(30)
+        Label:
+            text: root.saved_text
+            color: rgba("#182038")
+            bold: True
+            font_size: "19sp"
+            text_size: self.size
+            halign: "left"
+        Label:
+            text: root.target_text
+            color: rgba("#737C95")
+            font_size: "13sp"
+            text_size: self.size
+            halign: "right"
+    ProgressBar:
+        max: 100
+        value: root.progress
+        size_hint_y: None
+        height: dp(12)
+    Button:
+        text: "Voir les détails"
+        size_hint_y: None
+        height: dp(42)
+        background_normal: ""
+        background_down: ""
+        background_color: root.color
+        color: 1,1,1,1
+        bold: True
+        on_release: root.open_goal()
+        canvas.before:
+            Color:
+                rgba: self.background_color
+            RoundedRectangle:
+                pos: self.pos
+                size: self.size
+                radius: [dp(14)]
+
+<TransactionRow>:
+    orientation: "horizontal"
+    size_hint_y: None
+    height: dp(84)
+    padding: dp(12)
+    spacing: dp(12)
+    canvas.before:
+        Color:
+            rgba: rgba("#FFFFFF")
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(18)]
+    Label:
+        text: root.tx_icon
+        size_hint_x: None
+        width: dp(42)
+        font_size: "26sp"
+        color: rgba("#24B27E") if root.tx_positive else rgba("#EF5B68")
+    BoxLayout:
+        orientation: "vertical"
+        Label:
+            text: root.tx_title
+            color: rgba("#182038")
+            bold: True
+            text_size: self.size
+            halign: "left"
+            valign: "middle"
+        Label:
+            text: root.tx_note
+            color: rgba("#7A8299")
+            font_size: "12sp"
+            text_size: self.size
+            halign: "left"
+            valign: "middle"
+    BoxLayout:
+        orientation: "vertical"
+        size_hint_x: .42
+        Label:
+            text: root.tx_amount
+            color: rgba("#24B27E") if root.tx_positive else rgba("#EF5B68")
+            bold: True
+            text_size: self.size
+            halign: "right"
+            valign: "middle"
+        Label:
+            text: root.tx_date
+            color: rgba("#8B92A8")
+            font_size: "11sp"
+            text_size: self.size
+            halign: "right"
+            valign: "middle"
+
+<DashboardScreen>:
+    name: "dashboard"
+    BoxLayout:
+        orientation: "vertical"
+        padding: dp(18)
+        spacing: dp(16)
+        canvas.before:
+            Color:
+                rgba: rgba("#F5F7FC")
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        BoxLayout:
+            size_hint_y: None
+            height: dp(62)
+            Label:
+                text: "Ma Tirelire"
+                color: rgba("#182038")
+                font_size: "28sp"
+                bold: True
+                text_size: self.size
+                halign: "left"
+                valign: "middle"
+            Button:
+                text: "+"
+                size_hint: None, None
+                size: dp(48), dp(48)
+                background_normal: ""
+                background_color: rgba("#5B6EF5")
+                color: 1,1,1,1
+                font_size: "28sp"
+                on_release: app.open_add_goal()
+                canvas.before:
+                    Color:
+                        rgba: self.background_color
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [dp(18)]
+
+        BoxLayout:
+            orientation: "vertical"
+            size_hint_y: None
+            height: dp(190)
+            padding: dp(20)
+            spacing: dp(10)
+            canvas.before:
+                Color:
+                    rgba: rgba("#20294F")
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [dp(28)]
+            Label:
+                text: "Épargne totale"
+                color: .78,.82,1,1
+                font_size: "14sp"
+                text_size: self.size
+                halign: "left"
+            Label:
+                id: total_saved
+                text: "0 Ar"
+                color: 1,1,1,1
+                bold: True
+                font_size: "32sp"
+                text_size: self.size
+                halign: "left"
+            BoxLayout:
+                size_hint_y: None
+                height: dp(24)
+                Label:
+                    text: "Progression globale"
+                    color: .78,.82,1,1
+                    font_size: "12sp"
+                    text_size: self.size
+                    halign: "left"
+                Label:
+                    id: global_percent
+                    text: "0%"
+                    color: 1,1,1,1
+                    bold: True
+                    text_size: self.size
+                    halign: "right"
+            ProgressBar:
+                id: global_progress
+                max: 100
+                value: 0
+                size_hint_y: None
+                height: dp(12)
+            Label:
+                text: "Objectifs actifs : " + goal_count.text
+                color: .78,.82,1,1
+                font_size: "12sp"
+                text_size: self.size
+                halign: "left"
+            Label:
+                id: goal_count
+                text: "0"
+                opacity: 0
+                size_hint_y: 0
+
+        Label:
+            text: "Mes objectifs"
+            size_hint_y: None
+            height: dp(32)
+            color: rgba("#182038")
+            font_size: "21sp"
+            bold: True
+            text_size: self.size
+            halign: "left"
+
+        FloatLayout:
+            RecycleView:
+                id: goal_list
+                viewclass: "GoalCard"
+                scroll_type: ["bars", "content"]
+                bar_width: dp(4)
+                RecycleBoxLayout:
+                    default_size: None, dp(210)
+                    default_size_hint: 1, None
+                    size_hint_y: None
+                    height: self.minimum_height
+                    orientation: "vertical"
+                    spacing: dp(14)
+            BoxLayout:
+                id: empty_state
+                orientation: "vertical"
+                size_hint: .9, None
+                height: dp(220)
+                pos_hint: {"center_x": .5, "center_y": .55}
+                spacing: dp(10)
+                Label:
+                    text: "🐷"
+                    font_size: "56sp"
+                Label:
+                    text: "Crée ton premier objectif"
+                    color: rgba("#182038")
+                    bold: True
+                    font_size: "20sp"
+                Label:
+                    text: "Une nouvelle console, un voyage ou un ordinateur ?\nCommence à économiser dès aujourd’hui."
+                    color: rgba("#7A8299")
+                    font_size: "14sp"
+                    halign: "center"
+                    text_size: self.width, None
+                PrimaryButton:
+                    text: "Créer un objectif"
+                    size_hint_x: .76
+                    pos_hint: {"center_x": .5}
+                    on_release: app.open_add_goal()
+
+<GoalDetailScreen>:
+    name: "goal_detail"
+    BoxLayout:
+        orientation: "vertical"
+        padding: dp(18)
+        spacing: dp(14)
+        canvas.before:
+            Color:
+                rgba: rgba("#F5F7FC")
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        BoxLayout:
+            size_hint_y: None
+            height: dp(52)
+            Button:
+                text: "‹"
+                size_hint_x: None
+                width: dp(48)
+                background_normal: ""
+                background_color: 0,0,0,0
+                color: rgba("#182038")
+                font_size: "34sp"
+                on_release: app.go_back()
+            Label:
+                text: root.goal_name
+                color: rgba("#182038")
+                bold: True
+                font_size: "22sp"
+                text_size: self.size
+                halign: "center"
+                valign: "middle"
+            Button:
+                text: "⋯"
+                size_hint_x: None
+                width: dp(48)
+                background_normal: ""
+                background_color: 0,0,0,0
+                color: rgba("#182038")
+                font_size: "28sp"
+                on_release: app.open_delete(root.goal_id)
+
+        BoxLayout:
+            orientation: "vertical"
+            size_hint_y: None
+            height: dp(270)
+            padding: dp(22)
+            spacing: dp(10)
+            canvas.before:
+                Color:
+                    rgba: rgba("#20294F")
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [dp(28)]
+            Label:
+                text: root.goal_icon
+                font_size: "52sp"
+            Label:
+                text: root.saved_text
+                color: 1,1,1,1
+                font_size: "32sp"
+                bold: True
+            Label:
+                text: "économisés sur " + root.target_text
+                color: .78,.82,1,1
+                font_size: "14sp"
+            ProgressBar:
+                max: 100
+                value: root.progress
+                size_hint_y: None
+                height: dp(14)
+            BoxLayout:
+                size_hint_y: None
+                height: dp(28)
+                Label:
+                    text: "Encore " + root.remaining_text
+                    color: .78,.82,1,1
+                    text_size: self.size
+                    halign: "left"
+                Label:
+                    text: root.percent_text
+                    color: 1,1,1,1
+                    bold: True
+                    text_size: self.size
+                    halign: "right"
+
+        BoxLayout:
+            size_hint_y: None
+            height: dp(54)
+            spacing: dp(12)
+            PrimaryButton:
+                text: "+ Dépôt"
+                on_release: app.open_transaction(root.goal_id, "deposit")
+            SoftButton:
+                text: "− Retrait"
+                on_release: app.open_transaction(root.goal_id, "withdraw")
+
+        Label:
+            text: "Historique"
+            size_hint_y: None
+            height: dp(34)
+            color: rgba("#182038")
+            font_size: "20sp"
+            bold: True
+            text_size: self.size
+            halign: "left"
+
+        FloatLayout:
+            RecycleView:
+                id: tx_list
+                viewclass: "TransactionRow"
+                RecycleBoxLayout:
+                    default_size: None, dp(84)
+                    default_size_hint: 1, None
+                    size_hint_y: None
+                    height: self.minimum_height
+                    orientation: "vertical"
+                    spacing: dp(10)
+            Label:
+                id: no_tx
+                text: "Aucune transaction pour le moment."
+                color: rgba("#8B92A8")
+                font_size: "14sp"
+                pos_hint: {"center_x": .5, "center_y": .7}
+
+<AddGoalModal>:
+    size_hint: .94, .82
+    auto_dismiss: False
+    background: ""
+    background_color: 0,0,0,0
+    BoxLayout:
+        orientation: "vertical"
+        padding: dp(22)
+        spacing: dp(14)
+        canvas.before:
+            Color:
+                rgba: 1,1,1,1
+            RoundedRectangle:
+                pos: self.pos
+                size: self.size
+                radius: [dp(28)]
+        BoxLayout:
+            size_hint_y: None
+            height: dp(44)
+            Label:
+                text: "Nouvel objectif"
+                color: rgba("#182038")
+                font_size: "23sp"
+                bold: True
+                text_size: self.size
+                halign: "left"
+            Button:
+                text: "×"
+                size_hint_x: None
+                width: dp(40)
+                background_normal: ""
+                background_color: 0,0,0,0
+                color: rgba("#5B627A")
+                font_size: "28sp"
+                on_release: root.dismiss()
+
+        Label:
+            id: icon_preview
+            text: "🎯"
+            size_hint_y: None
+            height: dp(64)
+            font_size: "48sp"
+
+        ModernInput:
+            id: name_input
+            hint_text: "Ex. Acheter une PlayStation 5"
+
+        ModernInput:
+            id: target_input
+            hint_text: "Montant cible en Ariary"
+            input_filter: "float"
+
+        Label:
+            text: "Choisis une icône"
+            size_hint_y: None
+            height: dp(26)
+            color: rgba("#182038")
+            bold: True
+            text_size: self.size
+            halign: "left"
+
+        GridLayout:
+            cols: 5
+            size_hint_y: None
+            height: dp(54)
+            spacing: dp(8)
+            Button:
+                text: "🎯"
+                font_size: "25sp"
+                background_normal: ""
+                background_color: rgba("#F2F4FB")
+                on_release: root.choose_icon(self.text)
+            Button:
+                text: "🎮"
+                font_size: "25sp"
+                background_normal: ""
+                background_color: rgba("#F2F4FB")
+                on_release: root.choose_icon(self.text)
+            Button:
+                text: "📱"
+                font_size: "25sp"
+                background_normal: ""
+                background_color: rgba("#F2F4FB")
+                on_release: root.choose_icon(self.text)
+            Button:
+                text: "✈️"
+                font_size: "25sp"
+                background_normal: ""
+                background_color: rgba("#F2F4FB")
+                on_release: root.choose_icon(self.text)
+            Button:
+                text: "💻"
+                font_size: "25sp"
+                background_normal: ""
+                background_color: rgba("#F2F4FB")
+                on_release: root.choose_icon(self.text)
+
+        Label:
+            id: error_label
+            text: ""
+            size_hint_y: None
+            height: dp(24)
+            color: rgba("#EF5B68")
+            font_size: "13sp"
+
+        Widget:
+        PrimaryButton:
+            text: "Créer mon objectif"
+            on_release: root.submit()
+
+<TransactionModal>:
+    size_hint: .92, .55
+    auto_dismiss: False
+    background: ""
+    background_color: 0,0,0,0
+    BoxLayout:
+        orientation: "vertical"
+        padding: dp(22)
+        spacing: dp(14)
+        canvas.before:
+            Color:
+                rgba: 1,1,1,1
+            RoundedRectangle:
+                pos: self.pos
+                size: self.size
+                radius: [dp(28)]
+        BoxLayout:
+            size_hint_y: None
+            height: dp(44)
+            Label:
+                text: root.title_text
+                color: rgba("#182038")
+                font_size: "22sp"
+                bold: True
+                text_size: self.size
+                halign: "left"
+            Button:
+                text: "×"
+                size_hint_x: None
+                width: dp(40)
+                background_normal: ""
+                background_color: 0,0,0,0
+                color: rgba("#5B627A")
+                font_size: "28sp"
+                on_release: root.dismiss()
+        ModernInput:
+            id: amount_input
+            hint_text: "Montant en Ariary"
+            input_filter: "float"
+        ModernInput:
+            id: note_input
+            hint_text: "Note facultative"
+        Label:
+            id: error_label
+            text: ""
+            size_hint_y: None
+            height: dp(24)
+            color: rgba("#EF5B68")
+        Widget:
+        PrimaryButton:
+            text: root.action_text
+            on_release: root.submit()
+
+<ConfirmDeleteModal>:
+    size_hint: .9, .38
+    auto_dismiss: False
+    background: ""
+    background_color: 0,0,0,0
+    BoxLayout:
+        orientation: "vertical"
+        padding: dp(22)
+        spacing: dp(16)
+        canvas.before:
+            Color:
+                rgba: 1,1,1,1
+            RoundedRectangle:
+                pos: self.pos
+                size: self.size
+                radius: [dp(28)]
+        Label:
+            text: "Supprimer cet objectif ?"
+            color: rgba("#182038")
+            bold: True
+            font_size: "22sp"
+        Label:
+            text: "L’objectif et son historique seront définitivement supprimés."
+            color: rgba("#7A8299")
+            halign: "center"
+            text_size: self.width, None
+        BoxLayout:
+            size_hint_y: None
+            height: dp(52)
+            spacing: dp(12)
+            SoftButton:
+                text: "Annuler"
+                on_release: root.dismiss()
+            PrimaryButton:
+                text: "Supprimer"
+                background_color: rgba("#EF5B68")
+                on_release: root.confirm()
+
+ScreenManager:
+    DashboardScreen:
+    GoalDetailScreen:
