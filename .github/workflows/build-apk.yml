@@ -8,20 +8,33 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+
+    container:
+      image: ghcr.io/kivy/buildozer:latest
 
     steps:
-      - name: Télécharger le projet
+      - name: Récupérer le projet
         uses: actions/checkout@v4
 
-      - name: Construire l'APK
-        uses: ArtemSBulgakov/buildozer-action@v1
-        with:
-          command: buildozer android debug
-          buildozer_version: stable
+      - name: Afficher les versions
+        run: |
+          python3 --version
+          buildozer --version
+          java -version
+
+      - name: Compiler l'APK
+        run: |
+          buildozer android debug
+
+      - name: Vérifier l'APK
+        run: |
+          ls -lah bin
+          test -n "$(find bin -maxdepth 1 -name '*.apk' -print -quit)"
 
       - name: Publier l'APK
         uses: actions/upload-artifact@v4
         with:
           name: tirelire-goals-apk
           path: bin/*.apk
+          if-no-files-found: error
